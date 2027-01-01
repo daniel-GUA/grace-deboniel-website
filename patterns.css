@@ -23,3 +23,24 @@
 .logo-mark span{line-height:1}
 .logo-mark:has(img){background:none!important}
 .logo-mark:has(img) span{display:none}
+
+/* Illustrations for the photo slots: drawn, not photographed. They sit on top of
+   the pattern, centred, and vanish the moment a real <img> goes in the slot. */
+[class*="il-"]{background-repeat:no-repeat;background-position:center;background-size:min(40%,200px) auto}
+[data-picture-slot]:has(img){background-image:none!important}
+.il-blocks{background-image:url("illustrations/blocks.svg")!important}
+.il-building{background-image:url("illustrations/building.svg")!important}
+.il-bus{background-image:url("illustrations/bus.svg")!important}
+.il-classroom{background-image:url("illustrations/classroom.svg")!important}
+.il-d-art{background-image:url("illustrations/dark/art.svg")!important}
+.il-d-bus{background-image:url("illustrations/dark/bus.svg")!important}
+.il-d-football{background-image:url("illustrations/dark/football.svg")!important}
+.il-d-gate{background-image:url("illustrations/dark/gate.svg")!important}
+.il-d-map{background-image:url("illustrations/dark/map.svg")!important}
+.il-d-music{background-image:url("illustrations/dark/music.svg")!important}
+.il-gate{background-image:url("illustrations/gate.svg")!important}
+.il-group{background-image:url("illustrations/group.svg")!important}
+.il-portrait{background-image:url("illustrations/portrait.svg")!important}
+.il-reading{background-image:url("illustrations/reading.svg")!important}
+.il-science{background-image:url("illustrations/science.svg")!important}
+.il-d-group{background-image:url("illustrations/dark/group.svg")!important}

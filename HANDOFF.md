@@ -77,17 +77,23 @@ Both were links that led nowhere, which looks broken to a parent. Each is a one-
 - **Scripts:** no console errors.
 - **The form:** tested with WhatsApp set, email set, both set, and neither.
 
-## Placeholder artwork, not photographs
-Every photo slot now carries a pattern in the school's colours rather than a grey box, so
-the site looks finished while it waits for real pictures. `patterns.css` holds them.
+## Illustrations, not photographs
+Every photo slot carries a drawn illustration in the school's colours — a classroom, a
+book, a football, a bus, the building, a first-aid box and so on. They live in
+`illustrations/`, with light-on-dark versions in `illustrations/dark/` for the green and
+ink panels. `patterns.css` maps each slot to one.
 
-They are deliberately **patterns and not pictures**. I did not generate photographs of
+They are deliberately **drawings and not photographs**. I did not generate photographs of
 children, classrooms or the building, because on a live school website a made-up
 photograph is a claim about a real place: a parent seeing a bright classroom reasonably
-believes it is that school's classroom. Stock photographs of other people's children carry
-the same problem, more quietly.
+believes it is that school's classroom, and finds out otherwise on the tour. Stock
+photographs of other people's children carry the same problem, more quietly. A drawing
+claims nothing, so it can sit there honestly until the real picture exists.
 
-To put a real photo in, drop an `<img>` inside the slot — it fills the shape and the
+Each is a small SVG you can edit in any vector editor, or recolour by hand: they use only
+the brand palette, and no illustration is more than a few shapes.
+
+To put a real photo in, drop an `<img>` inside the slot — it replaces the illustration — it fills the shape and the
 pattern disappears by itself:
 ```html
 <div data-picture-slot class="pic arch"><img src="photos/nursery.jpg" alt="Nursery children at the water table"></div>
