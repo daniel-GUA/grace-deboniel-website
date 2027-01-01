@@ -26,7 +26,7 @@ section[id],div[id]{scroll-margin-top:24px}
 .brand small{font-weight:500;font-size:14px;letter-spacing:0}
 .brand .pic{width:46px;height:46px;border-radius:50%;background:#E6DDCB;font:400 10px 'DM Sans',sans-serif;letter-spacing:0;padding:0}
 .links{display:flex;flex-wrap:wrap;gap:6px 30px;font-size:15px;font-weight:500}
-.links a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.links a{color:var(--ink);text-decoration:none;padding:7px 0;border-bottom:2px solid transparent}
 .links a:hover{border-color:var(--ink)}
 .links a[aria-current]{border-color:var(--gold)}
 .acts{display:flex;gap:10px;align-items:center;font-size:15px}
@@ -101,9 +101,13 @@ footer{background:var(--ink);color:#B9C4BE;font-size:15px;overflow:hidden}
 .foot{padding-top:80px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px}
 .foot div{display:flex;flex-direction:column;gap:10px}
 .foot b{color:var(--paper);font-weight:600}
-.foot a{color:#B9C4BE;text-decoration:none}.foot a:hover{color:var(--paper)}
+/* A link has to be easy to hit with a thumb: at least 24px tall (WCAG 2.5.8). */
+.foot a{color:#B9C4BE;text-decoration:none;display:inline-block;padding:4px 0}.foot a:hover{color:var(--paper)}
 .word{padding-top:64px;font-family:var(--head);font-weight:800;font-size:clamp(44px,12.5vw,184px);line-height:.85;letter-spacing:-.05em;color:var(--paper)}
 .legal{padding-top:36px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:13px;color:#8A9690}
+.legal a{display:inline-block;padding:6px 3px}
+/* Links written into a paragraph need the same room. */
+.rows .v a,.panel p a{display:inline-block;padding:2px 0}
 
 @media (min-width:761px){#mobile-menu{display:none}}
 @media (max-width:760px){.links,.portal{display:none}.menu{display:flex}.sec{padding-top:80px;padding-bottom:80px}.top{padding-top:28px;padding-bottom:56px}.next{padding-bottom:80px}.split{gap:40px}.a,.b{flex-basis:100%}.rows .k,.rows .m{flex-basis:100%}.rows .v{flex-basis:100%}}

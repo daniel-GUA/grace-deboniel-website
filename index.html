@@ -24,6 +24,9 @@ h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-0.03em}
 @keyframes gd-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.gd-spin,.gd-slide{animation:none !important}}
 #mobile-menu[hidden]{display:none !important}
+/* Tap targets: every link at least 24px tall, for thumbs (WCAG 2.5.8). */
+.gd-links a{display:inline-block;padding:6px 0}
+footer a{display:inline-block;padding:4px 0}
 @media (min-width:761px){#mobile-menu{display:none !important}}
 @media (max-width:760px){.gd-links,.gd-portal{display:none !important}.gd-menu{display:flex !important}.gd-badge{left:-6px !important;top:-10px !important;width:92px !important;height:92px !important}.gd-wide{grid-column:auto !important}}
 </style>
