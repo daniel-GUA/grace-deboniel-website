@@ -1,8 +1,10 @@
 /* ---- SCHOOL DETAILS: fill in the email to switch that button on ----
    whatsapp: country code then number, digits only, no + and no spaces
+   Both are blank on purpose: this site is public, and a number here is a number
+   scrapers collect. Fill them in when the school is ready for that.
    email:    the inbox that should receive enquiries
    Whichever is filled in gets a button on the enquiry form. */
-var SCHOOL = { whatsapp: '2348023360158', email: '' };
+var SCHOOL = { whatsapp: '', email: '' };
 
 (function () {
   var b = document.getElementById('menu-btn'), m = document.getElementById('mobile-menu');

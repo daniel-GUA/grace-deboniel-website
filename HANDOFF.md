@@ -26,10 +26,10 @@ The form gives parents two buttons: **Send on WhatsApp** and **Send by email**. 
 The settings are at the top of `site.js`:
 
 ```js
-var SCHOOL = { whatsapp: '2348023360158', email: '' };
+var SCHOOL = { whatsapp: '', email: '' };
 ```
 
-- `whatsapp` – **already set to 0802 336 0158.** Country code first, digits only, no `+` and no spaces.
+- `whatsapp` – **blank.** Country code first, digits only, no `+` and no spaces.
 - `email` – **still empty, so the email button is hidden.** Put the school's inbox here, e.g. `'admissions@gracedeboniel.com'`, and the button appears by itself.
 
 A button only shows when its setting is filled in, so the form never offers a route that goes nowhere. With both empty, the form tells parents to call instead.
@@ -40,8 +40,14 @@ A button only shows when its setting is filled in, so the form never offers a ro
 - **Style:** editorial and calm. Big bold headlines, arched and rounded photo frames, thin rule lines between list rows, a mixed-size "bento" grid for school life. Avoid generic template patterns: no small label above every heading, no rows of identical cards, no gradient overlays.
 - **Mobile:** below 760px the top links collapse into a round menu button that opens a dark green full menu.
 
+## The phone number was taken back off
+It was on every page, and the site is now public, which means scrapers and cold callers.
+It is `[PHONE NUMBER]` again, and the enquiry form's WhatsApp setting is blank, so the form
+tells parents to call instead of offering a button that goes nowhere. Put the number back
+in `site.js` and the pages when the school is ready for it to be public.
+
 ## Already filled in
-- Phone **0802 336 0158** (every page, and tappable on a phone)
+
 - **2026/2027** session, in the announcement bar and the spinning badge
 - Class size **35 to 50**, on About and Sections
 - Proprietor **Mr. Amos Ameh**
@@ -49,7 +55,7 @@ A button only shows when its setting is filled in, so the form never offers a ro
 - Tours on **Mondays, Wednesdays and Thursdays**
 - School week **Monday to Friday**, terms following the **Lagos State Government calendar**
 - Clubs: **Red Cross** and **Football** (two more slots left blank)
-- **WhatsApp** on the enquiry form and the contact page, using the same number — change it in `site.js` and `contact.html` if WhatsApp is on a different line
+
 
 A note on class size: the design originally boasted about small classes, and 35 to 50 is not small. That claim is gone — the site now says the real number plainly, and the promise it makes instead is that every child is known by name. Worth keeping it that way: parents find out the truth on the tour.
 
@@ -71,10 +77,30 @@ Both were links that led nowhere, which looks broken to a parent. Each is a one-
 - **Scripts:** no console errors.
 - **The form:** tested with WhatsApp set, email set, both set, and neither.
 
+## Placeholder artwork, not photographs
+Every photo slot now carries a pattern in the school's colours rather than a grey box, so
+the site looks finished while it waits for real pictures. `patterns.css` holds them.
+
+They are deliberately **patterns and not pictures**. I did not generate photographs of
+children, classrooms or the building, because on a live school website a made-up
+photograph is a claim about a real place: a parent seeing a bright classroom reasonably
+believes it is that school's classroom. Stock photographs of other people's children carry
+the same problem, more quietly.
+
+To put a real photo in, drop an `<img>` inside the slot — it fills the shape and the
+pattern disappears by itself:
+```html
+<div data-picture-slot class="pic arch"><img src="photos/nursery.jpg" alt="Nursery children at the water table"></div>
+```
+Each slot keeps a `data-note` attribute saying what belongs there. Get parents' written
+consent for any photograph showing a pupil.
+
+The logo box shows the school's initials in the brand colours until a real logo arrives.
+
 ## Still to do
 1. **Details.** Replace every remaining `[BRACKETED]` placeholder. The big ones: email address, street address, nursery ages, tour days and times, school day start and close, term dates, club days, and the Proprietor's letter. Search for `[` to find them all.
 2. **A real parent quote** for the homepage, with that parent's permission.
-3. **Photos.** Each shaded box is marked `data-picture-slot`. Put an `<img>` inside the box and it will fill the shape by itself. Get parents' consent for any photo showing a pupil.
+3. **Photos.** Replace the patterns with real ones, as described above. Get parents' consent for any photo showing a pupil.
 4. **Add the email address** to `site.js` to switch the email button on (see above).
 5. **Portal**, in the top right of every page, still goes nowhere. Point it at your portal, or take it out.
 6. **Social links** in the footer: Instagram, Facebook, YouTube.
